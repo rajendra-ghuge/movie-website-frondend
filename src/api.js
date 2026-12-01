@@ -197,8 +197,9 @@ export const movieApi = {
     getAoneroomDownload: ({ subjectId, detailPath, se = 0, ep = 0 }) => axios.get(`${getApiRootUrl()}/aoneroom/download`, { params: { subjectId, detailPath, se, ep } }),
     getImageUrl: (path, size = 'original') => {
         if (!path) return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='750' fill='%23111'%3E%3Crect width='500' height='750'/%3E%3Ctext x='50%25' y='50%25' fill='%23555' font-family='sans-serif' font-size='24' text-anchor='middle' dy='.3em'%3ENo Image%3C/text%3E%3C/svg%3E";
+        if (path.startsWith('http://') || path.startsWith('https://')) return path;
         const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-        return `${api.defaults.baseURL}/image/${size}/${cleanPath}`;
+        return `https://image.tmdb.org/t/p/${size}/${cleanPath}`;
     },
     getServerConfig: async () => {
         // 1. Check in-flight promise to avoid duplicate concurrent network requests
