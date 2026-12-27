@@ -868,7 +868,6 @@ const WatchPage = () => {
                                     style={{ opacity: isIframeLoading ? 0 : 1, transition: 'opacity 0.3s ease' }}
                                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                                     referrerPolicy={isSerial ? "no-referrer" : "origin-when-cross-origin"}
-                                    sandbox={isSerial ? "allow-scripts allow-same-origin allow-presentation allow-forms" : undefined}
                                     loading="lazy"
                                     allowFullScreen
                                     onLoad={() => setIsIframeLoading(false)}
