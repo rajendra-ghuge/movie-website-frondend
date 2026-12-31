@@ -37,7 +37,8 @@ export const syncDynamicConfig = async () => {
         const configUrl = env.VITE_SERVER_CONFIG_URL;
         if (!configUrl) return;
 
-        const res = await axios.get(configUrl);
+        const sep = configUrl.includes('?') ? '&' : '?';
+        const res = await axios.get(`${configUrl}${sep}t=${Date.now()}`);
         if (res.data && res.data.api_base_url) {
             const newUrl = res.data.api_base_url;
             if (newUrl !== api.defaults.baseURL) {
@@ -83,7 +84,8 @@ export const DEFAULT_CONFIG = {
     Enable_serials: true,
     Enable_chatbot: false,
     enable_app: true,
-    app_download_link: 'https://github.com/configUrl/domain-updater/releases/download/v1.4/Hdhub.apk',
+    app_version: '1.5',
+    app_download_link: 'https://github.com/configUrl/download/releases/download/v1.5/Hdhub.apk',
     servers: [
         { id: 0, label: 'S0' },
         { id: 4, label: 'S4 - Recommended' },
@@ -229,7 +231,8 @@ export const movieApi = {
                 if (!configUrl) return DEFAULT_CONFIG;
 
                 // Bypass axios instance to avoid API_BASE_URL prefixing
-                const res = await axios.get(configUrl);
+                const sep = configUrl.includes('?') ? '&' : '?';
+                const res = await axios.get(`${configUrl}${sep}t=${Date.now()}`);
                 if (isValidServerConfig(res.data)) {
                     const merged = {
                         ...DEFAULT_CONFIG,
@@ -265,6 +268,7 @@ export const movieApi = {
                             : (res.data.Enable_app !== undefined
                                 ? Boolean(res.data.Enable_app)
                                 : DEFAULT_CONFIG.enable_app),
+                        app_version: res.data.app_version || DEFAULT_CONFIG.app_version,
                         app_download_link: res.data.app_download_link || DEFAULT_CONFIG.app_download_link,
                     };
 

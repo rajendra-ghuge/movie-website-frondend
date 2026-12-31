@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { Search, X, ChevronDown, Menu, Tv, Smartphone, Download } from 'lucide-react';
+import { Search, X, ChevronDown, Menu, Download } from 'lucide-react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { COUNTRIES, CATEGORIES } from '../api/liveTvApi';
@@ -107,7 +107,7 @@ const DropdownMenu = ({ items, onSelect, onClose }) => {
 };
 
 // ── Navbar ─────────────────────────────────────────────────
-const Navbar = () => {
+const Navbar = ({ brand = null }) => {
     const location = useLocation();
     const navigate = useNavigate();
 
@@ -196,53 +196,6 @@ const Navbar = () => {
     const isLiveTvEnabled = serverConfig?.Enable_livetv ?? serverConfig?.enable_livetv ?? DEFAULT_CONFIG.Enable_livetv ?? true;
     const isSerialsEnabled = serverConfig?.Enable_serials ?? serverConfig?.enable_serials ?? serverConfig?.enable_serial ?? DEFAULT_CONFIG.Enable_serials ?? true;
     const isAppEnabled = serverConfig?.enable_app ?? serverConfig?.Enable_app ?? DEFAULT_CONFIG.enable_app ?? true;
-    const rawAppDownloadLink = serverConfig?.app_download_link ?? DEFAULT_CONFIG.app_download_link;
-
-    const { tvLink, mobileLink } = (() => {
-        let tv = serverConfig?.app_download_link_tv || (typeof rawAppDownloadLink === 'object' ? rawAppDownloadLink?.tv : '');
-        let mobile = serverConfig?.app_download_link_mobile || (typeof rawAppDownloadLink === 'object' ? (rawAppDownloadLink?.mobile || rawAppDownloadLink?.phone) : '');
-
-        if (typeof rawAppDownloadLink === 'string' && rawAppDownloadLink) {
-            if (!tv && !mobile) {
-                if (rawAppDownloadLink.includes('Hdhub_Tv.apk')) {
-                    tv = rawAppDownloadLink;
-                    mobile = rawAppDownloadLink.replace('Hdhub_Tv.apk', 'Hdhub.apk');
-                } else if (rawAppDownloadLink.includes('HdhubTv.apk')) {
-                    tv = rawAppDownloadLink;
-                    mobile = rawAppDownloadLink.replace('HdhubTv.apk', 'Hdhub.apk');
-                } else if (rawAppDownloadLink.includes('Hdhub.apk')) {
-                    mobile = rawAppDownloadLink;
-                    tv = rawAppDownloadLink.replace('Hdhub.apk', 'Hdhub_Tv.apk');
-                } else if (rawAppDownloadLink.includes('arm64-v8a')) {
-                    mobile = rawAppDownloadLink;
-                    tv = rawAppDownloadLink.replace('arm64-v8a', 'armeabi-v7a');
-                } else if (rawAppDownloadLink.includes('armeabi-v7a')) {
-                    tv = rawAppDownloadLink;
-                    mobile = rawAppDownloadLink.replace('armeabi-v7a', 'arm64-v8a');
-                } else {
-                    mobile = rawAppDownloadLink;
-                    tv = rawAppDownloadLink;
-                }
-            } else if (!tv && mobile) {
-                if (mobile.includes('Hdhub.apk')) tv = mobile.replace('Hdhub.apk', 'Hdhub_Tv.apk');
-                else if (mobile.includes('arm64-v8a')) tv = mobile.replace('arm64-v8a', 'armeabi-v7a');
-                else tv = mobile;
-            } else if (tv && !mobile) {
-                if (tv.includes('Hdhub_Tv.apk')) mobile = tv.replace('Hdhub_Tv.apk', 'Hdhub.apk');
-                else if (tv.includes('HdhubTv.apk')) mobile = tv.replace('HdhubTv.apk', 'Hdhub.apk');
-                else if (tv.includes('armeabi-v7a')) mobile = tv.replace('armeabi-v7a', 'arm64-v8a');
-                else mobile = tv;
-            }
-        }
-        return { tvLink: tv, mobileLink: mobile };
-    })();
-
-    const getAbiBadge = (url, fallback = '') => {
-        if (!url) return fallback;
-        if (url.includes('arm64-v8a')) return 'v8a';
-        if (url.includes('armeabi-v7a')) return 'v7a';
-        return fallback;
-    };
 
     const navLinks = [
         ...(isLiveTvEnabled ? [
@@ -343,24 +296,11 @@ const Navbar = () => {
             ]
         },
         ...(showDownloads ? [{ name: 'Downloader', path: '/downloads', cat: 'downloads' }] : []),
-        ...(isAppEnabled && (tvLink || mobileLink) ? [{
+        ...(isAppEnabled ? [{
             name: 'Get App',
+            path: '/app',
             cat: 'get-app',
-            icon: <Download size={14} className="nav-link-icon" />,
-            dropdown: [
-                ...(tvLink ? [{
-                    name: 'For TV',
-                    badge: getAbiBadge(tvLink, 'v7a'),
-                    href: tvLink,
-                    icon: <Tv size={15} />
-                }] : []),
-                ...(mobileLink ? [{
-                    name: 'For Mobile',
-                    badge: getAbiBadge(mobileLink, 'v8a'),
-                    href: mobileLink,
-                    icon: <Smartphone size={15} />
-                }] : [])
-            ]
+            icon: <Download size={14} className="nav-link-icon" />
         }] : [])
     ];
 
@@ -395,6 +335,9 @@ const Navbar = () => {
         }
         if (link.cat === 'downloads' || link.path === '/downloads') {
             return location.pathname === '/downloads';
+        }
+        if (link.cat === 'get-app' || link.path === '/app') {
+            return location.pathname === '/app';
         }
         return false;
     }, [currentCat, location.pathname, query]);
@@ -560,7 +503,7 @@ const Navbar = () => {
                 </button>
 
                 <Link to="/" className="nav-brand">
-                    4KH<span className="brand-yellow">DHUB</span>
+                    {brand || <>4KH<span className="brand-yellow">DHUB</span></>}
                 </Link>
 
                 {/* ── Desktop nav links ── */}

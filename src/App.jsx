@@ -11,6 +11,7 @@ const DownloadDetailsPage = lazy(() => import('./pages/DownloadDetailsPage'));
 const LiveTVPage = lazy(() => import('./pages/LiveTVPage'));
 const SerialsPage = lazy(() => import('./pages/SerialsPage'));
 const ChannelPage = lazy(() => import('./pages/ChannelPage'));
+const AppDownloadPage = lazy(() => import('./pages/AppDownloadPage'));
 
 const getAnalyticsDeviceId = () => {
   try {
@@ -149,6 +150,12 @@ function App() {
             <Route path="/live" element={<LiveTVPage />} />
             <Route path="/serials" element={<SerialsPage />} />
             <Route path="/serials/channel/:channelSlug" element={<ChannelPage />} />
+            <Route path="/app" element={<AppDownloadPage />} />
+            <Route path="/download" element={<AppDownloadPage initialSection="download" />} />
+            <Route path="/features" element={<AppDownloadPage initialSection="features" />} />
+            <Route path="/screenshots" element={<AppDownloadPage initialSection="screenshots" />} />
+            <Route path="/install" element={<AppDownloadPage initialSection="install" />} />
+            <Route path="/faq" element={<AppDownloadPage initialSection="faq" />} />
           </Routes>
         </Suspense>
       </BrowserRouter>
