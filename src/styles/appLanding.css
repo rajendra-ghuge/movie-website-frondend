@@ -78,6 +78,11 @@
 .apk-section {
   padding: 90px 0;
   position: relative;
+  scroll-margin-top: 72px;
+}
+
+#download {
+  scroll-margin-top: 84px;
 }
 
 .apk-section--alt {
@@ -1167,6 +1172,12 @@
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1023px) {
+  .apk-landing {
+    padding-top: 0;
+  }
+}
+
 @media (max-width: 980px) {
 
   .apk-nav-links,

@@ -1,0 +1,235 @@
+.app-promo-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-promo-backdrop.is-visible {
+  opacity: 1;
+}
+
+.app-promo-backdrop.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-promo-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: #0b0c10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(253, 216, 53, 0.08) inset;
+  transform: scale(0.94) translateY(10px);
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.app-promo-backdrop.is-visible .app-promo-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.app-promo-backdrop.is-closing .app-promo-card {
+  transform: scale(0.95) translateY(8px);
+  opacity: 0;
+}
+
+.app-promo-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(253, 216, 53, 0.45), transparent);
+}
+
+.app-promo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.app-promo-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fdd835;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-promo-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.app-promo-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.app-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+.app-promo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fdd835;
+  box-shadow: 0 0 8px rgba(253, 216, 53, 0.75);
+}
+
+.app-promo-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.app-promo-title span {
+  color: #fdd835;
+  font-style: italic;
+}
+
+.app-promo-msg {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  margin: 0 0 22px;
+}
+
+.app-promo-msg strong {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.app-promo-cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(253, 216, 53, 0.14), rgba(255, 176, 32, 0.05));
+  border: 1px solid rgba(253, 216, 53, 0.34);
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.app-promo-cta:hover {
+  transform: translateY(-1px);
+  border-color: rgba(253, 216, 53, 0.6);
+  background: linear-gradient(135deg, rgba(253, 216, 53, 0.2), rgba(255, 176, 32, 0.08));
+}
+
+.app-promo-cta-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+
+.app-promo-cta-label {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #fdd835;
+}
+
+.app-promo-cta-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #fdd835;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.app-promo-dismiss {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.app-promo-dismiss:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.app-promo-dismiss-hint {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (max-width: 480px) {
+  .app-promo-card {
+    padding: 22px 18px;
+  }
+
+  .app-promo-title {
+    font-size: 1.4rem;
+  }
+}

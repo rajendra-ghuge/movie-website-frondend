@@ -266,7 +266,10 @@ export default function AppDownloadPage({ initialSection = '' }) {
     }, []);
 
     useEffect(() => {
-        if (!initialSection) return;
+        if (!initialSection) {
+            window.scrollTo(0, 0);
+            return;
+        }
         const target = document.getElementById(initialSection);
         if (target) {
             setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

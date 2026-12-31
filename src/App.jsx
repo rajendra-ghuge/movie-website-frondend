@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-ro
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useEffect, lazy, Suspense, useRef } from 'react';
 import useTVNavigation from './hooks/useTVNavigation';
+import AppPromoModal from './components/AppPromoModal';
 import api from './api';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -140,6 +141,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <RouteTracker />
+        <AppPromoModal />
         <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#0a0a0a', color: '#fdd835' }}>Loading...</div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
