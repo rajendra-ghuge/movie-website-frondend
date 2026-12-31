@@ -263,6 +263,28 @@ export default function AppDownloadPage({ initialSection = '' }) {
 
     useEffect(() => {
         document.title = 'HDHUB App — Stream Movies, Series & Live TV on Android & Smart TV';
+
+        const preloadTvShots = () => {
+            TV_SCREENSHOTS.forEach((shot) => {
+                const img = new Image();
+                img.src = shot.src;
+            });
+        };
+
+        let idleId = null;
+        let timerId = null;
+        if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+            idleId = window.requestIdleCallback(preloadTvShots, { timeout: 2500 });
+        } else {
+            timerId = setTimeout(preloadTvShots, 1200);
+        }
+
+        return () => {
+            if (idleId && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+                window.cancelIdleCallback(idleId);
+            }
+            if (timerId) clearTimeout(timerId);
+        };
     }, []);
 
     useEffect(() => {
